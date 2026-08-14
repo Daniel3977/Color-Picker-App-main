@@ -1,0 +1,30 @@
+{
+  "name": "chroma-lab-color-picker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Chroma Lab — a modern, accessible color picker and palette studio built with React 18 + Vite",
+  "keywords": [
+    "react",
+    "color-picker",
+    "palette",
+    "wcag",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/converters.test.mjs",
+    "smoke": "node scripts/ssr-smoke.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

@@ -1,0 +1,254 @@
+/* ============================================================================
+   index.css — global tokens, base styles, background and accessibility helpers
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Design tokens (light theme default, dark theme via [data-theme="dark"])
+   ---------------------------------------------------------------------------- */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --danger: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+
+  --text: #101828;
+  --text-muted: #475467;
+  --text-faint: #98a2b3;
+
+  --bg: #eef2ff;
+  --card-bg: rgba(255, 255, 255, 0.66);
+  --card-bg-strong: rgba(255, 255, 255, 0.86);
+  --card-border: rgba(255, 255, 255, 0.78);
+  --input-bg: rgba(255, 255, 255, 0.78);
+  --input-border: rgba(16, 24, 40, 0.14);
+  --track-bg: rgba(16, 24, 40, 0.1);
+
+  --shadow: 0 8px 32px rgba(31, 38, 135, 0.14);
+  --shadow-lg: 0 24px 60px -16px rgba(31, 38, 135, 0.28);
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --text: #e7ecf5;
+  --text-muted: #a5b0c6;
+  --text-faint: #69748c;
+
+  --bg: #0a0f1e;
+  --card-bg: rgba(17, 24, 44, 0.62);
+  --card-bg-strong: rgba(17, 24, 44, 0.88);
+  --card-border: rgba(148, 163, 184, 0.16);
+  --input-bg: rgba(8, 12, 26, 0.55);
+  --input-border: rgba(148, 163, 184, 0.22);
+  --track-bg: rgba(148, 163, 184, 0.18);
+
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.65);
+
+  color-scheme: dark;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Reset & base
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  background-image:
+    radial-gradient(60rem 40rem at 110% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 110%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 120%, rgba(244, 114, 182, 0.12), transparent 60%);
+  background-attachment: fixed;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+pre {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+img,
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Animated gradient background blobs
+   ---------------------------------------------------------------------------- */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-blobs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  animation: blob-float 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bg-blobs span:nth-child(1) {
+  width: 46vmax;
+  height: 46vmax;
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle at 30% 30%, #818cf8, transparent 70%);
+}
+
+.bg-blobs span:nth-child(2) {
+  width: 42vmax;
+  height: 42vmax;
+  bottom: -14%;
+  right: -8%;
+  background: radial-gradient(circle at 60% 60%, #22d3ee, transparent 70%);
+  animation-delay: -7s;
+}
+
+.bg-blobs span:nth-child(3) {
+  width: 36vmax;
+  height: 36vmax;
+  top: 38%;
+  left: 52%;
+  background: radial-gradient(circle at 50% 50%, #f472b6, transparent 70%);
+  animation-delay: -13s;
+}
+
+@keyframes blob-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4vmax, -3vmax) scale(1.08);
+  }
+  66% {
+    transform: translate(-3vmax, 3vmax) scale(0.94);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   4. Accessibility helpers
+   ---------------------------------------------------------------------------- */
+
+/* Visible focus indicator for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Screen-reader-only text */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link — appears on focus for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows high-contrast / forced-colors mode: keep controls visible */
+@media (forced-colors: active) {
+  .glass-card,
+  .btn,
+  .btn-copy,
+  .icon-btn,
+  .theme-toggle,
+  input,
+  button {
+    border: 1px solid CanvasText;
+  }
+}
